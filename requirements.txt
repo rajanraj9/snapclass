@@ -1,0 +1,25 @@
+# Web App
+streamlit             # Create web applications using Python
+
+
+# Utilities
+numpy                 # Numerical calculations and arrays
+pandas                # Data handling and analysis
+
+# Face Recognition
+scikit-learn          # Machine learning algorithms
+dlib-bin              # Face detection and face recognition
+git+https://github.com/ageitgey/face_recognition_models  # Pre-trained face recognition models
+setuptools<82          # Package building and installation
+
+# Backend / Database
+supabase              # Database, authentication and backend services
+bcrypt                # Password hashing and security
+
+# QR Code / Image
+segno                 # QR code generation
+pillow                # Image processing and manipulation
+
+
+librosa
+resemblyzer
