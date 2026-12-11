@@ -5,7 +5,6 @@ from narwhals.selectors import datetime
 from src.database.config import supabase
 from streamlit.elements.lib.utils import Key
 from src.pipelines.face_pipeline import predict_attendance
-from openpyxl.drawing.image import Image
 import streamlit as st
 import numpy as np
 import pandas as pd
