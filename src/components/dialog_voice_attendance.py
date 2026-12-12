@@ -1,5 +1,5 @@
 
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 import streamlit as st
 import pandas as pd
 import numpy as np
@@ -63,9 +63,8 @@ def voice_attendance_dialog(selected_subject_id):
             results = []
             attendance_to_log = []
 
-            current_timestamp = datetime.now().strftime(
-                "%Y-%m-%dT%H:%M:%S"
-            )
+            india_timezone = timezone(timedelta(hours=5, minutes=30))
+            current_timestamp = datetime.now(india_timezone).isoformat(timespec='seconds')
 
             for node in enrolled_students:
 

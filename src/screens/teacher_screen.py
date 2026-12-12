@@ -1,15 +1,10 @@
-from attr import converters
-from altair.utils import server
-from sqlite3.dbapi2 import Timestamp
-from narwhals.selectors import datetime
 from src.database.config import supabase
-from streamlit.elements.lib.utils import Key
 from src.pipelines.face_pipeline import predict_attendance
 import streamlit as st
 import numpy as np
 import pandas as pd
 
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 
 
 from src.ui.base_layout import style_backgroun_dashboard, style_base_layout
@@ -172,7 +167,8 @@ def teacher_tab_take_attendance():
 
                          results, attendance_to_log  = [], []    
 
-                         current_timestamp = datetime.now().strftime("%Y-%m-%dT%H:%M:%S")
+                         india_timezone = timezone(timedelta(hours=5, minutes=30))
+                         current_timestamp = datetime.now(india_timezone).isoformat(timespec='seconds')
 
                          for node in enrolled_students:
                               student = node['students']
@@ -266,10 +262,22 @@ def teacher_tab_attendance_records():
 
      for r in records:
           ts = r.get('timestamp')
+          india_timezone = timezone(timedelta(hours=5, minutes=30))
+
+          if ts:
+               parsed_timestamp = datetime.fromisoformat(ts.replace("Z", "+00:00"))
+               if parsed_timestamp.tzinfo is None:
+                    parsed_timestamp = parsed_timestamp.replace(tzinfo=india_timezone)
+               local_timestamp = parsed_timestamp.astimezone(india_timezone)
+               ts_group = local_timestamp.isoformat(timespec='seconds')
+               display_time = local_timestamp.strftime("%d-%m-%Y %I:%M:%S %p")
+          else:
+               ts_group = None
+               display_time = "N/A"
 
           data.append({
-               "ts_group": ts.split(".")[0] if ts else None,
-               "Time": datetime.fromisoformat(ts).strftime("%Y-%m-%d %I:%M %p") if ts else "N/A",
+               "ts_group": ts_group,
+               "Time": display_time,
                "Subject": r['subjects']['name'],
                "Subject Code": r['subjects']['subject_code'],
                "is_present": bool(r.get('is_present', False))
